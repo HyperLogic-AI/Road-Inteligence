@@ -1,0 +1,229 @@
+{
+  "fit_frames": 494,
+  "fit_curve_frames": 168,
+  "fit_scenes": 37,
+  "fit_anchor_labels": 11678,
+  "fit_sources": [
+    "openlane-supplement-large",
+    "openlane-train",
+    "openlane-final",
+    "vil-official"
+  ],
+  "curve_definition": "Ground-truth center departs from its endpoint chord by at least 1% of image width",
+  "scale_px": 1280,
+  "holdout": {
+    "openlane-audit": {
+      "all": {
+        "old": {
+          "frames": 63,
+          "mean_px": 8.0907767703399,
+          "far_px": 7.212641172675539,
+          "near_px": 10.604718450291866,
+          "per_frame_both_within_25_pct": 68.25396825396825
+        },
+        "new": {
+          "frames": 63,
+          "mean_px": 6.526081139976713,
+          "far_px": 4.451117728530801,
+          "near_px": 10.355370349963623,
+          "per_frame_both_within_25_pct": 68.25396825396825
+        },
+        "half": {
+          "frames": 63,
+          "mean_px": 7.062207283183865,
+          "far_px": 5.492680307515161,
+          "near_px": 10.299396735961897,
+          "per_frame_both_within_25_pct": 68.25396825396825
+        }
+      },
+      "curves": {
+        "old": {
+          "frames": 18,
+          "mean_px": 5.936609408899032,
+          "far_px": 9.829685819225766,
+          "near_px": 3.426850151951159,
+          "per_frame_both_within_25_pct": 100.0
+        },
+        "new": {
+          "frames": 18,
+          "mean_px": 3.553213297799854,
+          "far_px": 5.3068157010863235,
+          "near_px": 2.7105194032946,
+          "per_frame_both_within_25_pct": 100.0
+        },
+        "half": {
+          "frames": 18,
+          "mean_px": 4.483567641788727,
+          "far_px": 7.213713708041872,
+          "near_px": 2.887589052228961,
+          "per_frame_both_within_25_pct": 100.0
+        }
+      },
+      "straight": {
+        "old": {
+          "frames": 45,
+          "mean_px": 8.95244371491625,
+          "far_px": 6.165823314055451,
+          "near_px": 13.475865769628147,
+          "per_frame_both_within_25_pct": 55.55555555555556
+        },
+        "new": {
+          "frames": 45,
+          "mean_px": 7.715228276847457,
+          "far_px": 4.108838539508593,
+          "near_px": 13.413310728631227,
+          "per_frame_both_within_25_pct": 55.55555555555556
+        },
+        "half": {
+          "frames": 45,
+          "mean_px": 8.09366313974192,
+          "far_px": 4.804266947304476,
+          "near_px": 13.264119809455075,
+          "per_frame_both_within_25_pct": 55.55555555555556
+        }
+      }
+    },
+    "openlane-validation": {
+      "all": {
+        "old": {
+          "frames": 47,
+          "mean_px": 5.5212077486106566,
+          "far_px": 5.368598893770122,
+          "near_px": 6.424097196904394,
+          "per_frame_both_within_25_pct": 87.2340425531915
+        },
+        "new": {
+          "frames": 47,
+          "mean_px": 3.8091868593360783,
+          "far_px": 3.3410350831383258,
+          "near_px": 5.387256800263374,
+          "per_frame_both_within_25_pct": 89.36170212765957
+        },
+        "half": {
+          "frames": 47,
+          "mean_px": 4.4427361538672026,
+          "far_px": 4.079106677175273,
+          "near_px": 5.725819294153562,
+          "per_frame_both_within_25_pct": 87.2340425531915
+        }
+      },
+      "curves": {
+        "old": {
+          "frames": 12,
+          "mean_px": 6.814486773455058,
+          "far_px": 11.085026714918873,
+          "near_px": 3.702739663907248,
+          "per_frame_both_within_25_pct": 100.0
+        },
+        "new": {
+          "frames": 12,
+          "mean_px": 5.042366796334964,
+          "far_px": 7.743016433394949,
+          "near_px": 3.6777120707712587,
+          "per_frame_both_within_25_pct": 100.0
+        },
+        "half": {
+          "frames": 12,
+          "mean_px": 5.636741738990292,
+          "far_px": 9.110300873181625,
+          "near_px": 3.34657989001912,
+          "per_frame_both_within_25_pct": 100.0
+        }
+      },
+      "straight": {
+        "old": {
+          "frames": 35,
+          "mean_px": 5.077797797235432,
+          "far_px": 3.4086807836619806,
+          "near_px": 7.357134065360557,
+          "per_frame_both_within_25_pct": 82.85714285714286
+        },
+        "new": {
+          "frames": 35,
+          "mean_px": 3.3863823095078898,
+          "far_px": 1.8317843344789115,
+          "near_px": 5.973386421803525,
+          "per_frame_both_within_25_pct": 85.71428571428571
+        },
+        "half": {
+          "frames": 35,
+          "mean_px": 4.03336281039643,
+          "far_px": 2.3541258099730946,
+          "near_px": 6.5415585184282286,
+          "per_frame_both_within_25_pct": 82.85714285714286
+        }
+      }
+    },
+    "vil-disjoint": {
+      "all": {
+        "old": {
+          "frames": 468,
+          "mean_px": 3.8831451765461114,
+          "far_px": 4.62254718752743,
+          "near_px": 4.173677000045994,
+          "per_frame_both_within_25_pct": 99.57264957264957
+        },
+        "new": {
+          "frames": 468,
+          "mean_px": 3.780523074390014,
+          "far_px": 4.676445678717394,
+          "near_px": 3.9321683244000027,
+          "per_frame_both_within_25_pct": 99.57264957264957
+        },
+        "half": {
+          "frames": 468,
+          "mean_px": 3.7603719259494155,
+          "far_px": 4.524654336774164,
+          "near_px": 4.014858560149044,
+          "per_frame_both_within_25_pct": 99.57264957264957
+        }
+      },
+      "curves": {
+        "old": {
+          "frames": 2,
+          "mean_px": 3.7726836823508716,
+          "far_px": 5.508752757590361,
+          "near_px": 3.5607181800567305,
+          "per_frame_both_within_25_pct": 100.0
+        },
+        "new": {
+          "frames": 2,
+          "mean_px": 4.0644038199342365,
+          "far_px": 5.177348321144198,
+          "near_px": 5.09246053463015,
+          "per_frame_both_within_25_pct": 100.0
+        },
+        "half": {
+          "frames": 2,
+          "mean_px": 3.7739687244301368,
+          "far_px": 5.021104355133122,
+          "near_px": 4.309747728605199,
+          "per_frame_both_within_25_pct": 100.0
+        }
+      },
+      "straight": {
+        "old": {
+          "frames": 466,
+          "mean_px": 3.8836192602121855,
+          "far_px": 4.6187437301451855,
+          "near_px": 4.176307724595304,
+          "per_frame_both_within_25_pct": 99.57081545064378
+        },
+        "new": {
+          "frames": 466,
+          "mean_px": 3.779304702091541,
+          "far_px": 4.674295881968781,
+          "near_px": 3.927188529506311,
+          "per_frame_both_within_25_pct": 99.57081545064378
+        },
+        "half": {
+          "frames": 466,
+          "mean_px": 3.7603135705911295,
+          "far_px": 4.522523650000092,
+          "near_px": 4.013592941400304,
+          "per_frame_both_within_25_pct": 99.57081545064378
+        }
+      }
+    }
+  }
+}

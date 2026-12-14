@@ -1,0 +1,75 @@
+{
+  "recommended": "evidence",
+  "new_scenes": false,
+  "protocol": "Complete stable offline tracking, excluding all OpenLane fitting-manifest scenes and all VIL fitting-manifest road IDs. Existing backbone training may have used other scenes from these roads. Only labeled reference pairs are scored.",
+  "test": {
+    "OpenLane": {
+      "baseline": {
+        "eligible_frames": 138,
+        "pair_coverage_pct": 86.96,
+        "both_boundaries_within_25px_at_1280_pct": 55.8,
+        "both_boundaries_within_10px_at_1280_pct": 52.9,
+        "mean_boundary_error_px_at_1280": 17.931,
+        "mean_center_error_px_at_1280": 16.123,
+        "p95_center_error_px_at_1280": 68.555,
+        "mean_offset_error_percentage_points": 2.371,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 195,
+        "consecutive_scored_pairs": 7,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 0.788
+      },
+      "evidence": {
+        "eligible_frames": 138,
+        "pair_coverage_pct": 86.96,
+        "both_boundaries_within_25px_at_1280_pct": 57.25,
+        "both_boundaries_within_10px_at_1280_pct": 53.62,
+        "mean_boundary_error_px_at_1280": 17.724,
+        "mean_center_error_px_at_1280": 15.938,
+        "p95_center_error_px_at_1280": 68.555,
+        "mean_offset_error_percentage_points": 2.381,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 195,
+        "consecutive_scored_pairs": 7,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 1.163
+      }
+    },
+    "VIL-100": {
+      "baseline": {
+        "eligible_frames": 171,
+        "pair_coverage_pct": 98.25,
+        "both_boundaries_within_25px_at_1280_pct": 91.81,
+        "both_boundaries_within_10px_at_1280_pct": 63.74,
+        "mean_boundary_error_px_at_1280": 7.45,
+        "mean_center_error_px_at_1280": 5.969,
+        "p95_center_error_px_at_1280": 17.482,
+        "mean_offset_error_percentage_points": 1.222,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 129,
+        "consecutive_scored_pairs": 163,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 1.475
+      },
+      "evidence": {
+        "eligible_frames": 171,
+        "pair_coverage_pct": 98.25,
+        "both_boundaries_within_25px_at_1280_pct": 95.32,
+        "both_boundaries_within_10px_at_1280_pct": 64.91,
+        "mean_boundary_error_px_at_1280": 6.112,
+        "mean_center_error_px_at_1280": 4.532,
+        "p95_center_error_px_at_1280": 12.405,
+        "mean_offset_error_percentage_points": 0.993,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 129,
+        "consecutive_scored_pairs": 163,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 1.431
+      }
+    }
+  }
+}

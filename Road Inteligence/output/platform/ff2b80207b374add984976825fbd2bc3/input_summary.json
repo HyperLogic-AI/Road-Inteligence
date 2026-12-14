@@ -1,0 +1,29 @@
+{
+  "input": "input.mp4",
+  "detector": "meridian-ego-precision-scene/cpu",
+  "reference_x_normalized": 0.5,
+  "reference_y_normalized": 0.9,
+  "source_fps": 29.97002997002997,
+  "temporal_mode": "stable",
+  "uncertainty_policy": "mark",
+  "risk_threshold": 0.35,
+  "lookahead_frames": 75,
+  "frames": 484,
+  "processing_fps": 2.81,
+  "raw_coverage_pct": 100.0,
+  "tracked_coverage_pct": 100.0,
+  "status_counts": {
+    "measured": 467,
+    "inferred": 17,
+    "held": 0,
+    "unavailable": 0,
+    "uncertain": 0,
+    "suppressed": 0
+  },
+  "jitter_proxy": {
+    "definition": "Mean absolute second difference of offset in percentage points per frame squared, on the same consecutive measured triples; not accuracy.",
+    "matched_triples": 453,
+    "raw": 0.4181,
+    "tracked": 0.3859
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Meridian — Signal Studio</title>
+  <link rel="stylesheet" href="/black.css">
+  <script defer src="/estate.js"></script>
+  <script defer src="/coachwork.js"></script>
+  <script defer src="/black-scene.js"></script>
+  <script defer src="/black.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="signature" href="#home"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 29 12 7l6 12 6-12 10 22h-6l-5-11-5 10-5-10-5 11z" fill="currentColor"/></svg><span>MERIDIAN<small>SIGNAL STUDIO</small></span></a>
+      <nav aria-label="Main navigation"><a href="#home">Overview</a><a href="#demo">Drive studio</a><a href="#analyse">Analyse</a><a href="#live">Live</a><a href="#results">Benchmark</a></nav>
+      <div class="status" id="systemStatus"><span>Connecting</span></div>
+    </div>
+  </header>
+  <main class="wrap" id="content">
+    <section id="home" class="page">
+      <article class="hero">
+        <figure class="hero-visual"><canvas id="heroScene" width="1260" height="760" aria-label="Animated 3D visualization of a vehicle and its lane"></canvas></figure>
+        <div class="hero-fade"></div><div class="hero-frame"><span>01 / PERCEPTION SYSTEM</span><span>CONCEPT RENDER</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow">CHALLENGE 09 / ROAD PERCEPTION</p>
+          <h1>See the road<br> <em>Follow the signal</em></h1>
+          <p>Review lane boundaries on recorded drives, analyse your own footage, or compare a live camera with the annotated view.</p>
+          <div class="actions"><a href="#demo" class="button bright">Open drive studio <span>↗</span></a><a href="#analyse" class="button outline">Analyse video <span>→</span></a></div>
+        </div>
+      </article>
+      <div class="home-strip"><span><b>01</b> CAMERA INPUT</span><i></i><span><b>02</b> MODEL INFERENCE</span><i></i><span><b>03</b> EVIDENCE REVIEW</span></div>
+      <div class="home-cards">
+        <a href="#demo"><b>01 / DRIVE STUDIO</b><strong>The Vanishing Lane</strong><span>Six recorded drives in different conditions.</span></a>
+        <a href="#live"><b>02 / CAMERA LAB</b><strong>See a live feed</strong><span>Open a roadside camera or use a webcam.</span></a>
+        <a href="#results"><b>03 / MODEL EVALUATION</b><strong>Review the scores</strong><span>Compare lane error on labeled frames.</span></a>
+      </div>
+    </section>
+    <section id="demo" class="page" hidden>
+      <header class="page-head studio-head"><div><p class="eyebrow">DRIVE STUDIO / TRACK 09</p><h1>The Vanishing Lane</h1><p>Choose a recorded drive and inspect the lane estimate on the original video.</p></div><div class="studio-actions"><button id="juryToggle" class="button outline" type="button" aria-pressed="false">Jury mode</button><button id="fullscreen" class="button outline" type="button">Full screen</button></div></header>
+      <article class="weather-deck" aria-label="Prepared video conditions">
+        <div class="weather-head"><span class="eyebrow">CONDITION SELECTOR</span><span class="source-badge" id="demoOrigin">LOADING LIBRARY</span></div>
+        <div class="weather-grid" id="weatherGrid">
+          <button class="weather" data-condition="day" type="button" aria-pressed="true" disabled><span aria-hidden="true">◒</span><strong>Day</strong><small>01 / ORIGINAL</small></button>
+          <button class="weather" data-condition="sunny" type="button" aria-pressed="false" disabled><span aria-hidden="true">☀</span><strong>Sunny</strong><small>02 / GLARE</small></button>
+          <button class="weather" data-condition="night" type="button" aria-pressed="false" disabled><span aria-hidden="true">☾</span><strong>Night</strong><small>03 / LOW LIGHT</small></button>
+          <button class="weather" data-condition="rain" type="button" aria-pressed="false" disabled><span aria-hidden="true">⛆</span><strong>Rain</strong><small>04 / WET GLASS</small></button>
+          <button class="weather" data-condition="snow" type="button" aria-pressed="false" disabled><span aria-hidden="true">❄</span><strong>Snow</strong><small>05 / WINTER ROAD</small></button>
+          <button class="weather" data-condition="fog" type="button" aria-pressed="false" disabled><span aria-hidden="true">≋</span><strong>Fog</strong><small>06 / LOW CONTRAST</small></button>
+        </div>
+        <div class="weather-attribution"><p id="weatherNote" class="micro" role="status">Loading the prepared drives…</p><a id="weatherCredit" class="micro" target="_blank" rel="noopener noreferrer" hidden>Footage source ↗</a></div>
+      </article>
+      <div class="demo-grid">
+        <article class="card video-card">
+          <header class="card-head"><b id="demoSource">CAMERA INPUT</b><button id="overlayToggle" class="button compact outline" type="button" aria-pressed="true" disabled>Overlay on</button></header>
+          <div class="video-stage" id="videoStage">
+            <video id="demoVideo" muted playsinline preload="metadata" aria-label="Prepared dashcam footage"></video>
+            <canvas id="laneOverlay" aria-hidden="true"></canvas>
+            <span class="view-bug" aria-hidden="true">CAM 01 / FORWARD</span>
+            <p class="video-empty" id="videoEmpty">Loading video…</p>
+          </div>
+          <div class="transport"><button class="button compact outline" id="demoPlay" type="button" disabled>▶ Play</button><input type="range" id="demoScrubber" min="0" max="0" step=".001" value="0" aria-label="Video position" disabled><time id="demoTime">0:00 / 0:00</time></div>
+          <div class="telemetry"><div><small>MODEL STATE</small><strong id="demoState">—</strong></div><div><small>IMAGE OFFSET</small><strong id="demoOffset">—</strong></div></div>
+          <div class="trace-shell"><div class="trace-title"><span>FRAME EVIDENCE</span><span id="traceProfile"></span></div><p id="traceGuide" class="micro" hidden>Make your call to reveal the model’s trace.</p><div id="traceEvidence"><div class="trace" id="demoTrace" aria-label="Tracking states"></div><div class="keys"><span>Measured</span><span>Inferred / uncertain</span><span>Withheld / unavailable</span></div></div></div>
+        </article>
+      </div>
+      <article class="card narration" id="juryPanel" hidden>
+        <div class="chapters" aria-label="Presentation chapters">
+          <button class="chapter" data-chapter="0" type="button"><small>01 / OBSERVE</small><strong>Find the lane</strong></button>
+          <button class="chapter" data-chapter="1" type="button"><small>02 / CHALLENGE</small><strong>Change conditions</strong></button>
+          <button class="chapter" data-chapter="2" type="button"><small>03 / DECIDE</small><strong>Trust or withhold</strong></button>
+        </div>
+        <div class="jury-story"><div><p class="eyebrow" id="chapterTag"></p><h2 id="chapterTitle"></h2><p id="chapterBody"></p><div class="actions" aria-label="Jury call"><button class="button outline" id="callReport" type="button" aria-pressed="false">Report a lane</button><button class="button outline" id="callHold" type="button" aria-pressed="false">Withhold estimate</button></div><p class="micro" id="chapterStatus" role="status"></p></div><button class="button bright" id="nextChapter" type="button">Next chapter →</button></div>
+      </article>
+    </section>
+    <section id="analyse" class="page" hidden>
+      <header class="page-head"><div><p class="eyebrow">MEDIA WORKSPACE</p><h1>Analyse a drive</h1><p>Inspect both lane boundaries and the estimated position of the vehicle in the image, frame by frame.</p></div></header>
+      <article class="card stack">
+        <label class="dropzone" id="dropzone"><input id="upload" type="file" accept="video/*,.mkv,.avi,.m4v"><span class="drop-icon" aria-hidden="true">↑</span><strong id="uploadName">Drop a dashcam clip or browse</strong><span>MP4, MOV, AVI, MKV, WebM or M4V (up to 4 GB)</span></label>
+        <div class="controls">
+          <label>Analysis engine<select id="profile"><option value="auto">Recommended</option><option value="black">Meridian Black</option><option value="evidence">Previous Evidence</option><option value="baseline">Crossroad</option></select></label>
+          <label>Low evidence<select id="policy"><option value="mark">Flag doubtful estimates</option><option value="suppress">Withhold doubtful estimates</option></select></label>
+          <button class="button bright" id="analyseButton" type="button" disabled>Analyse video</button>
+          <button class="button outline" id="sampleButton" type="button" disabled>Try sample</button>
+        </div>
+        <p id="analysisStatus" class="notice" role="status">Choose a video to begin.</p>
+        <progress id="analysisProgress" max="100" hidden></progress>
+      </article>
+      <article class="card job-output" id="jobOutput" hidden>
+        <div class="telemetry"><div><small>FRAMES</small><strong id="jobFrames">—</strong></div><div><small>WITH ESTIMATE</small><strong id="jobCoverage">—</strong></div><div><small>FLAGGED / WITHHELD</small><strong id="jobUncertain">—</strong></div><div><small>ENGINE</small><strong id="jobModel">—</strong></div></div>
+        <p class="notice" id="jobEvidence"></p>
+        <video id="jobVideo" controls playsinline preload="auto" aria-label="Video with lane boundaries and centre line"></video>
+        <p class="micro" id="jobPlaybackError" role="status" hidden></p>
+        <div class="actions"><a class="button bright" id="jobMp4" download="meridian-annotated.mp4">Video ↓</a><a class="button outline" id="jobCsv" download="meridian-frames.csv">Frame data ↓</a><a class="button outline" id="jobJson" download="meridian-summary.json">Summary ↓</a></div>
+      </article>
+    </section>
+    <section id="live" class="page" hidden>
+      <header class="page-head"><div><p class="eyebrow">CAMERA LAB</p><h1>Watch the road live</h1><p>Compare the original camera image and the annotated result from the same frame.</p></div></header>
+      <article class="card stack">
+        <div class="live-controls">
+          <div class="source-control"><label for="camera">Roadside camera</label><select id="camera" disabled><option>Loading cameras…</option></select><button class="button bright" type="button" id="publicStart" disabled>Open live feed</button></div>
+          <div class="source-actions"><button class="button outline" type="button" id="webcamStart">Use webcam</button><button class="button outline" type="button" id="liveStop" disabled>Stop feed</button></div>
+        </div>
+        <p class="notice" id="liveStatus" role="status">Choose a roadside camera or start your webcam.</p>
+      </article>
+      <div class="live-grid">
+        <figure class="card live-view"><figcaption class="card-head">CAMERA INPUT</figcaption><div><span id="liveRawEmpty">Waiting for a source</span><video id="liveVideo" muted playsinline hidden aria-label="Webcam feed"></video><img id="liveRaw" alt="Latest original camera frame" hidden></div></figure>
+        <figure class="card live-view"><figcaption class="card-head">ANNOTATED VIEW</figcaption><div><span id="liveOutputEmpty">Waiting for a result</span><img id="liveOutput" alt="Camera frame after lane analysis" hidden></div></figure>
+      </div>
+      <div class="card telemetry"><div><small>STATE</small><strong id="liveState">—</strong></div><div><small>IMAGE OFFSET</small><strong id="liveOffset">—</strong></div><div><small>PROCESSING TIME</small><strong id="liveMs">—</strong></div></div>
+      <p class="micro live-guide">For fixed cameras, solid green marks detected paint. Dashed blue shows the registered map within the review area. The overlay is withheld when the view cannot be registered. Image offset is available only for a camera facing forward from the vehicle.</p>
+    </section>
+    <section id="results" class="page" hidden>
+      <header class="page-head"><div><p class="eyebrow">MODEL VERIFICATION</p><h1>Measure the result</h1><p>Compare Meridian with its previous version on labeled road footage.</p></div></header>
+      <article class="card stack">
+        <div class="card-head flat">LABELED TEST SETS <span id="auditEngine"></span></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Test results"><table><thead><tr><th scope="col">Test subset</th><th scope="col">Frames</th><th scope="col">Both within 25 px</th><th scope="col">Centre error</th><th scope="col">Offset error</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+        <p class="notice" id="auditStatus" role="status">Loading evaluation…</p>
+        <p class="micro">Scores use the reference row at 90% image height, scaled to 1280 px width. Frames with no estimate count as misses for the tolerance score. Error means absolute error; lower is better.</p>
+        <div class="audit-detail"><div><p class="eyebrow">CURRENT BOUNDARY ERROR</p><p class="micro" id="boundaryStatus">Loading the boundary audit…</p><p class="micro">Measured where both lane boundaries are labeled, at a reference width of 1280 px. The set includes curves and artificial noise. It does not measure the full visible road in real fog, rain, or fixed traffic cameras.</p></div><a class="button compact outline" href="/api/boundary-audit" download="meridian-boundary-audit.json">Boundary audit ↓</a></div>
+        <div class="audit-detail"><div><p class="eyebrow">EARLIER CURVE REFINEMENT</p><p class="micro" id="curveStatus">Loading the held-out curve results…</p></div><a class="button compact outline" href="/api/curve-audit" download="meridian-curve-audit.json">Curve audit ↓</a></div>
+        <div class="audit-detail"><div><p class="eyebrow">TEMPORAL WIDTH UPDATE</p><p class="micro">The width tracker reduced jitter by 36.9% in a controlled noise test. The 25 px detection score and centre error stayed unchanged across 427 labeled frames.</p></div><a class="button compact outline" href="/api/stability-audit" download="meridian-stability-audit.json">Paired audit ↓</a></div>
+        <div class="audit-detail"><div><p class="eyebrow">LIVE FORWARD CAMERA AUDIT</p><p class="micro">On 171 labeled frames, both boundaries within 25 px rose from 84.21% to 86.55%. Tracking centre error fell from 4.27 to 4.05 px. This audit does not cover fixed traffic cameras.</p></div><a class="button compact outline" href="/api/live-audit" download="meridian-live-audit.json">Live audit ↓</a></div>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>MERIDIAN / ROAD PERCEPTION</span><span>CHALLENGE 09 / RESEARCH DEMONSTRATOR</span></footer>
+</body>
+</html>

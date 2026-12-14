@@ -1,0 +1,369 @@
+{
+  "recommended": "black",
+  "candidate": "Black plus revised temporal stabilization",
+  "samples": {
+    "OpenLane difficult": {
+      "metrics": {
+        "black": {
+          "raw": {
+            "eligible_frames": 138,
+            "pair_coverage_pct": 86.96,
+            "both_boundaries_within_25px_at_1280_pct": 56.52,
+            "both_boundaries_within_10px_at_1280_pct": 52.17,
+            "mean_boundary_error_px_at_1280": 17.225,
+            "mean_center_error_px_at_1280": 16.212,
+            "p95_center_error_px_at_1280": 69.691,
+            "mean_offset_error_percentage_points": 2.41,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 195,
+            "consecutive_scored_pairs": 7,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.799
+          },
+          "tracked": {
+            "eligible_frames": 138,
+            "pair_coverage_pct": 86.96,
+            "both_boundaries_within_25px_at_1280_pct": 56.52,
+            "both_boundaries_within_10px_at_1280_pct": 52.17,
+            "mean_boundary_error_px_at_1280": 17.132,
+            "mean_center_error_px_at_1280": 16.112,
+            "p95_center_error_px_at_1280": 69.691,
+            "mean_offset_error_percentage_points": 2.387,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 195,
+            "consecutive_scored_pairs": 7,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.46
+          },
+          "stable": {
+            "eligible_frames": 138,
+            "pair_coverage_pct": 86.96,
+            "both_boundaries_within_25px_at_1280_pct": 56.52,
+            "both_boundaries_within_10px_at_1280_pct": 52.9,
+            "mean_boundary_error_px_at_1280": 17.708,
+            "mean_center_error_px_at_1280": 15.946,
+            "p95_center_error_px_at_1280": 68.555,
+            "mean_offset_error_percentage_points": 2.358,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 195,
+            "consecutive_scored_pairs": 7,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.788
+          }
+        },
+        "precision_plus": {
+          "raw": {
+            "eligible_frames": 138,
+            "pair_coverage_pct": 86.96,
+            "both_boundaries_within_25px_at_1280_pct": 56.52,
+            "both_boundaries_within_10px_at_1280_pct": 52.17,
+            "mean_boundary_error_px_at_1280": 17.225,
+            "mean_center_error_px_at_1280": 16.212,
+            "p95_center_error_px_at_1280": 69.691,
+            "mean_offset_error_percentage_points": 2.41,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 195,
+            "consecutive_scored_pairs": 7,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.799
+          },
+          "tracked": {
+            "eligible_frames": 138,
+            "pair_coverage_pct": 86.96,
+            "both_boundaries_within_25px_at_1280_pct": 56.52,
+            "both_boundaries_within_10px_at_1280_pct": 52.17,
+            "mean_boundary_error_px_at_1280": 17.132,
+            "mean_center_error_px_at_1280": 16.112,
+            "p95_center_error_px_at_1280": 69.691,
+            "mean_offset_error_percentage_points": 2.387,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 195,
+            "consecutive_scored_pairs": 7,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.46
+          },
+          "stable": {
+            "eligible_frames": 138,
+            "pair_coverage_pct": 86.96,
+            "both_boundaries_within_25px_at_1280_pct": 56.52,
+            "both_boundaries_within_10px_at_1280_pct": 52.9,
+            "mean_boundary_error_px_at_1280": 17.708,
+            "mean_center_error_px_at_1280": 15.946,
+            "p95_center_error_px_at_1280": 68.555,
+            "mean_offset_error_percentage_points": 2.358,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 195,
+            "consecutive_scored_pairs": 7,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.788
+          }
+        }
+      },
+      "paired_stable": {
+        "eligible_frames": 138,
+        "scene_or_road_clusters": 8,
+        "gained": 0,
+        "lost": 0,
+        "accuracy_gain_percentage_points": 0.0,
+        "scene_bootstrap_interval_95pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "OpenLane additional": {
+      "metrics": {
+        "black": {
+          "raw": {
+            "eligible_frames": 118,
+            "pair_coverage_pct": 93.22,
+            "both_boundaries_within_25px_at_1280_pct": 82.2,
+            "both_boundaries_within_10px_at_1280_pct": 71.19,
+            "mean_boundary_error_px_at_1280": 7.646,
+            "mean_center_error_px_at_1280": 5.855,
+            "p95_center_error_px_at_1280": 17.246,
+            "mean_offset_error_percentage_points": 0.926,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 235,
+            "consecutive_scored_pairs": 3,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.222
+          },
+          "tracked": {
+            "eligible_frames": 118,
+            "pair_coverage_pct": 93.22,
+            "both_boundaries_within_25px_at_1280_pct": 82.2,
+            "both_boundaries_within_10px_at_1280_pct": 70.34,
+            "mean_boundary_error_px_at_1280": 7.704,
+            "mean_center_error_px_at_1280": 5.894,
+            "p95_center_error_px_at_1280": 17.243,
+            "mean_offset_error_percentage_points": 0.928,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 235,
+            "consecutive_scored_pairs": 3,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.417
+          },
+          "stable": {
+            "eligible_frames": 118,
+            "pair_coverage_pct": 93.22,
+            "both_boundaries_within_25px_at_1280_pct": 82.2,
+            "both_boundaries_within_10px_at_1280_pct": 71.19,
+            "mean_boundary_error_px_at_1280": 7.74,
+            "mean_center_error_px_at_1280": 5.974,
+            "p95_center_error_px_at_1280": 17.238,
+            "mean_offset_error_percentage_points": 0.955,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 235,
+            "consecutive_scored_pairs": 3,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.246
+          }
+        },
+        "precision_plus": {
+          "raw": {
+            "eligible_frames": 118,
+            "pair_coverage_pct": 93.22,
+            "both_boundaries_within_25px_at_1280_pct": 82.2,
+            "both_boundaries_within_10px_at_1280_pct": 71.19,
+            "mean_boundary_error_px_at_1280": 7.646,
+            "mean_center_error_px_at_1280": 5.855,
+            "p95_center_error_px_at_1280": 17.246,
+            "mean_offset_error_percentage_points": 0.926,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 235,
+            "consecutive_scored_pairs": 3,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.222
+          },
+          "tracked": {
+            "eligible_frames": 118,
+            "pair_coverage_pct": 93.22,
+            "both_boundaries_within_25px_at_1280_pct": 82.2,
+            "both_boundaries_within_10px_at_1280_pct": 70.34,
+            "mean_boundary_error_px_at_1280": 7.704,
+            "mean_center_error_px_at_1280": 5.894,
+            "p95_center_error_px_at_1280": 17.243,
+            "mean_offset_error_percentage_points": 0.928,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 235,
+            "consecutive_scored_pairs": 3,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.417
+          },
+          "stable": {
+            "eligible_frames": 118,
+            "pair_coverage_pct": 93.22,
+            "both_boundaries_within_25px_at_1280_pct": 82.2,
+            "both_boundaries_within_10px_at_1280_pct": 71.19,
+            "mean_boundary_error_px_at_1280": 7.74,
+            "mean_center_error_px_at_1280": 5.974,
+            "p95_center_error_px_at_1280": 17.238,
+            "mean_offset_error_percentage_points": 0.955,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 235,
+            "consecutive_scored_pairs": 3,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 0.246
+          }
+        }
+      },
+      "paired_stable": {
+        "eligible_frames": 118,
+        "scene_or_road_clusters": 8,
+        "gained": 0,
+        "lost": 0,
+        "accuracy_gain_percentage_points": 0.0,
+        "scene_bootstrap_interval_95pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "VIL-100 distinct roads": {
+      "metrics": {
+        "black": {
+          "raw": {
+            "eligible_frames": 171,
+            "pair_coverage_pct": 83.04,
+            "both_boundaries_within_25px_at_1280_pct": 81.87,
+            "both_boundaries_within_10px_at_1280_pct": 65.5,
+            "mean_boundary_error_px_at_1280": 5.48,
+            "mean_center_error_px_at_1280": 4.295,
+            "p95_center_error_px_at_1280": 9.779,
+            "mean_offset_error_percentage_points": 0.971,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 129,
+            "consecutive_scored_pairs": 131,
+            "offset_jump_error_over_10pp": 2,
+            "mean_offset_change_error_pp": 1.244
+          },
+          "tracked": {
+            "eligible_frames": 171,
+            "pair_coverage_pct": 92.4,
+            "both_boundaries_within_25px_at_1280_pct": 89.47,
+            "both_boundaries_within_10px_at_1280_pct": 50.88,
+            "mean_boundary_error_px_at_1280": 7.198,
+            "mean_center_error_px_at_1280": 4.893,
+            "p95_center_error_px_at_1280": 11.372,
+            "mean_offset_error_percentage_points": 1.066,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 129,
+            "consecutive_scored_pairs": 152,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 1.148
+          },
+          "stable": {
+            "eligible_frames": 171,
+            "pair_coverage_pct": 98.25,
+            "both_boundaries_within_25px_at_1280_pct": 95.32,
+            "both_boundaries_within_10px_at_1280_pct": 65.5,
+            "mean_boundary_error_px_at_1280": 6.118,
+            "mean_center_error_px_at_1280": 4.473,
+            "p95_center_error_px_at_1280": 11.974,
+            "mean_offset_error_percentage_points": 0.986,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 129,
+            "consecutive_scored_pairs": 163,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 1.429
+          }
+        },
+        "precision_plus": {
+          "raw": {
+            "eligible_frames": 171,
+            "pair_coverage_pct": 83.04,
+            "both_boundaries_within_25px_at_1280_pct": 81.87,
+            "both_boundaries_within_10px_at_1280_pct": 65.5,
+            "mean_boundary_error_px_at_1280": 5.48,
+            "mean_center_error_px_at_1280": 4.295,
+            "p95_center_error_px_at_1280": 9.779,
+            "mean_offset_error_percentage_points": 0.971,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 129,
+            "consecutive_scored_pairs": 131,
+            "offset_jump_error_over_10pp": 2,
+            "mean_offset_change_error_pp": 1.244
+          },
+          "tracked": {
+            "eligible_frames": 171,
+            "pair_coverage_pct": 92.4,
+            "both_boundaries_within_25px_at_1280_pct": 89.47,
+            "both_boundaries_within_10px_at_1280_pct": 50.88,
+            "mean_boundary_error_px_at_1280": 7.198,
+            "mean_center_error_px_at_1280": 4.893,
+            "p95_center_error_px_at_1280": 11.372,
+            "mean_offset_error_percentage_points": 1.066,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 129,
+            "consecutive_scored_pairs": 152,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 1.148
+          },
+          "stable": {
+            "eligible_frames": 171,
+            "pair_coverage_pct": 98.25,
+            "both_boundaries_within_25px_at_1280_pct": 95.32,
+            "both_boundaries_within_10px_at_1280_pct": 64.91,
+            "mean_boundary_error_px_at_1280": 6.185,
+            "mean_center_error_px_at_1280": 4.473,
+            "p95_center_error_px_at_1280": 11.974,
+            "mean_offset_error_percentage_points": 0.982,
+            "negative_frames": 0,
+            "false_pair_on_negative_pct": null,
+            "unscored": 129,
+            "consecutive_scored_pairs": 163,
+            "offset_jump_error_over_10pp": 0,
+            "mean_offset_change_error_pp": 1.43
+          }
+        }
+      },
+      "paired_stable": {
+        "eligible_frames": 171,
+        "scene_or_road_clusters": 2,
+        "gained": 0,
+        "lost": 0,
+        "accuracy_gain_percentage_points": 0.0,
+        "scene_bootstrap_interval_95pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "combined_unmodified_paired_stable": {
+    "eligible_frames": 427,
+    "scene_or_road_clusters": 18,
+    "gained": 0,
+    "lost": 0,
+    "accuracy_gain_percentage_points": 0.0,
+    "scene_bootstrap_interval_95pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "release_guards": {
+    "OpenLane difficult": true,
+    "OpenLane additional": true,
+    "VIL-100 distinct roads": true
+  },
+  "protocol": "Identical frames and timestamp handling, ranker calibration on other scenes/roads, same temporal processing for paired stable output. Earlier backbone development may have seen related locations. Frames without sufficiently complete reference labels are unscored, so this audit cannot estimate a false-pair rate. Simulated stress is labeled separately. A scene-cluster bootstrap interval describes estimate uncertainty; this is a small local audit.",
+  "units": "Image geometry at row y=0.90, normalized to 1280-pixel width; offsets are image lane-width percentages."
+}

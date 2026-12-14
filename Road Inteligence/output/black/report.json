@@ -1,0 +1,109 @@
+{
+  "test": {
+    "OpenLane · difficult": {
+      "evidence": {
+        "eligible_frames": 138,
+        "pair_coverage_pct": 86.96,
+        "both_boundaries_within_25px_at_1280_pct": 57.25,
+        "both_boundaries_within_10px_at_1280_pct": 53.62,
+        "mean_boundary_error_px_at_1280": 17.724,
+        "mean_center_error_px_at_1280": 15.938,
+        "p95_center_error_px_at_1280": 68.555,
+        "mean_offset_error_percentage_points": 2.381,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 195,
+        "consecutive_scored_pairs": 7,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 1.163
+      },
+      "black": {
+        "eligible_frames": 138,
+        "pair_coverage_pct": 86.96,
+        "both_boundaries_within_25px_at_1280_pct": 56.52,
+        "both_boundaries_within_10px_at_1280_pct": 52.9,
+        "mean_boundary_error_px_at_1280": 17.708,
+        "mean_center_error_px_at_1280": 15.946,
+        "p95_center_error_px_at_1280": 68.555,
+        "mean_offset_error_percentage_points": 2.358,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 195,
+        "consecutive_scored_pairs": 7,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 0.788
+      }
+    },
+    "OpenLane · additional": {
+      "evidence": {
+        "eligible_frames": 118,
+        "pair_coverage_pct": 93.22,
+        "both_boundaries_within_25px_at_1280_pct": 79.66,
+        "both_boundaries_within_10px_at_1280_pct": 70.34,
+        "mean_boundary_error_px_at_1280": 11.334,
+        "mean_center_error_px_at_1280": 9.548,
+        "p95_center_error_px_at_1280": 17.97,
+        "mean_offset_error_percentage_points": 1.357,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 235,
+        "consecutive_scored_pairs": 3,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 0.246
+      },
+      "black": {
+        "eligible_frames": 118,
+        "pair_coverage_pct": 93.22,
+        "both_boundaries_within_25px_at_1280_pct": 82.2,
+        "both_boundaries_within_10px_at_1280_pct": 71.19,
+        "mean_boundary_error_px_at_1280": 7.74,
+        "mean_center_error_px_at_1280": 5.974,
+        "p95_center_error_px_at_1280": 17.238,
+        "mean_offset_error_percentage_points": 0.955,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 235,
+        "consecutive_scored_pairs": 3,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 0.246
+      }
+    },
+    "VIL-100 · distinct roads": {
+      "evidence": {
+        "eligible_frames": 171,
+        "pair_coverage_pct": 98.25,
+        "both_boundaries_within_25px_at_1280_pct": 95.32,
+        "both_boundaries_within_10px_at_1280_pct": 64.91,
+        "mean_boundary_error_px_at_1280": 6.112,
+        "mean_center_error_px_at_1280": 4.532,
+        "p95_center_error_px_at_1280": 12.405,
+        "mean_offset_error_percentage_points": 0.993,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 129,
+        "consecutive_scored_pairs": 163,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 1.431
+      },
+      "black": {
+        "eligible_frames": 171,
+        "pair_coverage_pct": 98.25,
+        "both_boundaries_within_25px_at_1280_pct": 95.32,
+        "both_boundaries_within_10px_at_1280_pct": 65.5,
+        "mean_boundary_error_px_at_1280": 6.118,
+        "mean_center_error_px_at_1280": 4.473,
+        "p95_center_error_px_at_1280": 11.974,
+        "mean_offset_error_percentage_points": 0.986,
+        "negative_frames": 0,
+        "false_pair_on_negative_pct": null,
+        "unscored": 129,
+        "consecutive_scored_pairs": 163,
+        "offset_jump_error_over_10pp": 0,
+        "mean_offset_change_error_pp": 1.429
+      }
+    }
+  },
+  "recommended": "black",
+  "note": "Black passed the local release criteria.",
+  "protocol": "Tracked outputs; scene-disjoint from ranker fit for OpenLane, road-disjoint for VIL-100. Local labeled subsets; earlier backbone development may have seen related locations."
+}
