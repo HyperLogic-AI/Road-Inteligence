@@ -1,132 +1,109 @@
 # 🛣️ Road Intelligence
 
-### Meridian Signal Studio
+### Intelligent Road and Lane Analysis with Computer Vision
 
-A computer vision platform for detecting and analyzing road lane markings in images, dashcam videos, and selected live camera feeds.
+**Road Intelligence**, presented through **Meridian Signal Studio**, is a computer vision project for detecting, tracking, and visualizing road lane boundaries in images, recorded videos, and selected live camera feeds.
 
-Road Intelligence combines image processing, machine learning models, and temporal tracking to estimate lane boundaries and present the results through an interactive web interface and downloadable analysis files.
+The project combines classical image processing, machine learning components, geometric reasoning, and temporal tracking to explore how lane estimates can be produced and reviewed under different driving conditions.
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Features](#features)
-- [How It Works](#how-it-works)
+- [About the Project](#about-the-project)
+- [Highlights](#highlights)
+- [The Problem](#the-problem)
+- [How the System Works](#how-the-system-works)
+- [Platform Modules](#platform-modules)
+- [Supported Inputs](#supported-inputs)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
-- [Requirements](#requirements)
-- [Installation](#installation)
-- [Running the Web Platform](#running-the-web-platform)
-- [Using the Platform](#using-the-platform)
-- [Command-Line Usage](#command-line-usage)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Run with the Windows Launcher](#run-with-the-windows-launcher)
+  - [Run Manually](#run-manually)
+- [Using the Web Interface](#using-the-web-interface)
+- [Command-Line Interface](#command-line-interface)
+- [Processing Options](#processing-options)
 - [Output Files](#output-files)
-- [Configuration](#configuration)
-- [Limitations](#limitations)
+- [Local Processing and Storage](#local-processing-and-storage)
+- [Performance and Evaluation](#performance-and-evaluation)
+- [Limitations and Safety](#limitations-and-safety)
 - [Troubleshooting](#troubleshooting)
 - [Third-Party Licenses](#third-party-licenses)
 
 ---
 
-## Overview
+## About the Project
 
-Detecting lane markings in real-world footage is challenging. Lighting changes, shadows, curves, rain, snow, fog, and worn road markings can all make the task more difficult.
+Road Intelligence is a road-scene analysis project focused on identifying the boundaries of a vehicle’s lane and presenting the results in a form that can be inspected and analyzed.
 
-Road Intelligence explores these challenges by processing road images, estimating the boundaries of the current lane, and tracking estimates across video frames.
+The project provides two primary ways to work with the system:
 
-The included **Meridian Signal Studio** web interface makes it possible to explore prepared footage, analyze a video, and view supported live camera feeds without working directly with the source code.
+1. **Meridian Signal Studio:** A local web interface for exploring prepared footage, analyzing uploaded videos, and using supported live camera sources.
+2. **Command-line processing:** A Python interface for processing individual images and videos with configurable detection and tracking options.
 
-> **Safety notice:** This project is intended for research and demonstration. It is not a safety system or a substitute for driver attention and judgment.
+The system is designed to make both the visual result and its supporting data accessible. In addition to annotated media, it can produce frame-by-frame CSV data and a JSON summary.
 
----
-
-## Features
-
-### 🎥 Video analysis
-
-- Upload a forward-facing dashcam video.
-- Detect and visualize lane boundaries.
-- View processing progress and the number of analyzed frames.
-- Download the annotated video.
-- Download frame-by-frame data as CSV.
-- Download a processing summary as JSON.
-
-### 🖼️ Image analysis
-
-Process individual road images from the command line and generate an annotated image alongside analysis data.
-
-### 🌦️ Prepared driving scenarios
-
-Explore recorded footage in **Drive Studio**, including:
-
-- Daylight and sunny conditions
-- Nighttime
-- Rain
-- Snow
-- Fog
-
-### 📡 Live camera feeds
-
-Use a webcam or select one of the public cameras configured in the project. Public feeds require an internet connection and depend on the availability of their sources.
-
-### 📊 Evaluation reports
-
-The **Benchmark** section displays development and evaluation reports included with the project. Results apply to their stated datasets and conditions; they do not guarantee performance on new footage.
-
-### ⚙️ Configurable processing
-
-Choose from multiple detectors, processing devices, temporal strategies, and uncertainty policies through the available interfaces.
+> **Safety notice:** This is a research and demonstration project. It is not a certified driver assistance system and must not be used as a substitute for a driver’s attention, judgment, or control of a vehicle.
 
 ---
 
-## How It Works
+## Highlights
 
-The processing pipeline follows these general steps:
-
-1. Read an image or decode video frames.
-2. Extract visual evidence related to the road and lane markings.
-3. Estimate the left and right lane boundaries.
-4. Track and refine estimates across video frames.
-5. Draw the results on the original image.
-6. Save frame-level data and a summary report.
-
-Depending on the selected configuration, the pipeline combines image processing, machine learning, geometric information, and methods for refining or recovering lane estimates.
-
-In the displayed results, a solid line represents a measured estimate, while a dashed line represents an estimate with lower confidence. Some frames may have no estimate available.
-
----
-
-## Technology Stack
-
-| Technology | Purpose |
+| Capability | Description |
 |---|---|
-| Python | Processing pipeline and local server |
-| OpenCV | Image and video processing |
-| NumPy | Numerical operations and arrays |
-| PyTorch and Torchvision | Machine learning components |
-| Pillow | Image handling |
-| FFmpeg | Preparing playable video output |
-| HTML, CSS, and JavaScript | Web interface |
+| Lane boundary detection | Estimates the left and right boundaries of a lane from road imagery. |
+| Video tracking | Uses temporal information across frames to track and refine estimates. |
+| Visual overlays | Draws lane estimates over input images and video. |
+| Video analysis | Processes uploaded forward-facing road footage. |
+| Image analysis | Processes individual images through the command line. |
+| Live sources | Supports a webcam and selected configured public camera feeds. |
+| Prepared scenarios | Includes clips representing different lighting and weather conditions. |
+| Data export | Produces annotated media, frame-level CSV data, and a JSON summary. |
+| Configurable processing | Provides several detector, device, and temporal processing options. |
+| Local web interface | Runs a browser-based interface through a local Python server. |
 
 ---
 
-## Project Structure
+## The Problem
+
+Lane detection can become difficult when the visual evidence is incomplete or ambiguous. Real road footage may include:
+
+- Faded or partially missing lane markings
+- Shadows from vehicles, trees, or roadside structures
+- Curves and changes in road geometry
+- Different lane widths and road layouts
+- Nighttime and changes in illumination
+- Rain, snow, or fog
+- Vehicles or objects covering parts of the road
+- Low-quality or compressed video
+
+Road Intelligence explores these conditions using several detection and tracking approaches. The platform also presents prepared examples so that results can be inspected in different scenarios.
+
+---
+
+## How the System Works
+
+At a high level, the project processes road imagery through the following stages:
 ```text
-Road Inteligence/
-├── .gitignore
-└── Road Inteligence/
-├── main.py                    # Command-line processing
-├── road_platform.py           # Web platform server and logic
-├── roadvision.py              # Core detection and tracking structures
-├── temporal.py                # Temporal processing
-├── consensus.py               # Estimate aggregation and evaluation
-├── trained_detector.py        # Trained-model detector
-├── ensemble_detector.py       # Combined detection approaches
-├── public_lanes.py            # Public-camera lane processing
-├── requirements-runtime.txt   # Runtime dependencies
-├── Run-Meridian.cmd           # Windows launcher
-├── THIRD_PARTY_LICENSE.txt    # Third-party license information
-├── assets/                    # Sample media
-├── models/                    # Model-related files
-├── output/                    # Samples, reports, and generated output
-└── platform_ui/               # Web interface assets
+Image / Video / Camera Feed
+│
+▼
+Frame acquisition
+│
+▼
+   Road and lane analysis
+│
+▼
+   Lane boundary estimation
+│
+▼
+ Tracking and temporal refinement
+│
+▼
+Visualized result
+│
+▼
+ Annotated media + CSV + JSON
