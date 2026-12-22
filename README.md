@@ -9,6 +9,7 @@ The project combines classical image processing, learned detection components, g
 > **Project status:** Research and demonstration  
 > **Primary language:** Python  
 > **Interface:** Local web application and command-line interface
+> ### Download & Setup:1. Go to the Releases section of this repository.2. Download the model files (culane_res18.pth and the ego model).3. Place both files inside the models/ directory in the project root:```bashRoad-Inteligence/└── models/├── culane_res18.pth└── <your-ego-model-file-name>
 
 ---
 
