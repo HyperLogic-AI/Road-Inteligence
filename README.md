@@ -9,7 +9,31 @@ The project combines classical image processing, learned detection components, g
 > **Project status:** Research and demonstration  
 > **Primary language:** Python  
 > **Interface:** Local web application and command-line interface
-> ### Download & Setup:1. Go to the Releases section of this repository.2. Download the model files (culane_res18.pth and the ego model).3. Place both files inside the models/ directory in the project root:```bashRoad-Inteligence/└── models/├── culane_res18.pth└── <your-ego-model-file-name>
+> ###
+> ---
+
+## 🧠 Model Zoo & Download Setup
+
+All pretrained model weights are hosted on **[GitHub Releases](https://github.com/HyperLogic-AI/Road-Inteligence/releases)**.
+
+| Model Checkpoint | Target Task / Scenario | Direct Link |
+| :--- | :--- | :---: |
+| `culane_res18.pth` | Main CULane benchmark (day, night, shadows) | [Releases](https://github.com/HyperLogic-AI/Road-Inteligence/releases) |
+| `ego-day-boundary.pth` | Urban & daylight lane boundary detection | [Releases](https://github.com/HyperLogic-AI/Road-Inteligence/releases) |
+| `ego-night-boundary.pth` | Low-light, glare, and night scenarios | [Releases](https://github.com/HyperLogic-AI/Road-Inteligence/releases) |
+| `road-specialist.pth` | Complex road geometry and intersections | [Releases](https://github.com/HyperLogic-AI/Road-Inteligence/releases) |
+
+### Setup Instructions
+1. Download the `.pth` files from the **[Releases](https://github.com/HyperLogic-AI/Road-Inteligence/releases)** tab.
+2. Place them inside the `models/` directory in the project root:
+
+```text
+Road-Inteligence/
+└── models/
+    ├── culane_res18.pth
+    ├── ego-day-boundary.pth
+    ├── ego-night-boundary.pth
+    └── road-specialist.pth
 
 ---
 
